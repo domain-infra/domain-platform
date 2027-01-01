@@ -46,8 +46,9 @@ jobs:
           echo "1fd2f4337ea305fff1971460ea57b977c70de04e8f6184368b7745251504c2d5  $RUNNER_TEMP/bin/mise" | sha256sum --check
           chmod +x "$RUNNER_TEMP/bin/mise"
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
-          "$RUNNER_TEMP/bin/mise" trust
-          "$RUNNER_TEMP/bin/mise" install --locked
+          export PATH="$RUNNER_TEMP/bin:$PATH"
+          mise trust
+          mise install --locked
       - name: Build shared wheels from the selected source
         run: mise x -- uv build --offline --wheel --all-packages --out-dir "$PWD/.local/tooling" ../tooling
       - name: Check formatting, lint, strict types and source tests
