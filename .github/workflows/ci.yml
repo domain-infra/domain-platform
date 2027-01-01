@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  UV_PYTHON_DOWNLOADS: never
+  MISE_AUTO_INSTALL: "false"
+
+jobs:
+  verify:
+    name: Repository checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: project
+    steps:
+      - name: Check out project
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: project
+      - name: Check out the reviewed Tooling source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: domain-infra/domain-tooling
+          ref: 6c1caa246f8d5dc35d0420256376d2381cbba42a
+          persist-credentials: false
+          path: tooling
+      - name: Install pinned toolchain
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          curl -fsSL --retry 3 https://github.com/jdx/mise/releases/download/v2026.7.1/mise-v2026.7.1-linux-x64 -o "$RUNNER_TEMP/bin/mise"
+          echo "1fd2f4337ea305fff1971460ea57b977c70de04e8f6184368b7745251504c2d5  $RUNNER_TEMP/bin/mise" | sha256sum --check
+          chmod +x "$RUNNER_TEMP/bin/mise"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/bin/mise" trust
+          "$RUNNER_TEMP/bin/mise" install --locked
+      - name: Build shared wheels from the selected source
+        run: mise x -- uv build --offline --wheel --all-packages --out-dir "$PWD/.local/tooling" ../tooling
+      - name: Check formatting, lint, strict types and source tests
+        run: mise run ci
+      - name: Check for uncommitted changes
+        run: test -z "$(git status --porcelain)"
