@@ -20,3 +20,12 @@ Copy the wheels referenced by this project's `uv.lock` into `.local/tooling/`.
 Verify the hashes recorded in the lock before using them. A mismatch requires
 a matching release or a reviewed dependency update. Keep wheels out of Git.
 Deployment policy and credentials belong to each installation.
+
+## Hosted checks
+
+GitHub Actions runs the [CI workflow](.github/workflows/ci.yml) on pull requests,
+updates to `main` and manual runs. It builds the pinned shared packages and
+runs `mise run ci` on a clean Linux runner. The locked install verifies the wheel
+hashes. Update the Tooling revision in the workflow and this guide together
+with the dependency pins and lock when adopting a new release.
+Keep deployments and system qualification separate from these checks.
