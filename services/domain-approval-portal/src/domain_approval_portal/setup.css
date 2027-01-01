@@ -1,0 +1,28 @@
+ol { display: flex; list-style: none; padding: 0; gap: 8px; margin: 0 0 30px }
+li { font-size: .9rem }
+ol li { flex: 1; color: #586c67; border-top: 4px solid #e0ebe6; padding-top: 7px }
+ol li.done, ol li[aria-current] { color: #10624f; border-color: currentColor }
+ol li[aria-current] { font-weight: 700 }
+label, input, section button, #again { display: block; width: 100%; margin-top: 14px }
+label { font-weight: 650; margin-top: 24px }
+input { padding: 12px; border: 1px solid #a5b6af; border-radius: 9px; font: inherit; margin-top: 6px }
+input:focus-visible, summary:focus-visible { outline: 3px solid #d9a041; outline-offset: 3px }
+h1:focus { outline: none }
+details { margin: 20px 0 }
+summary { cursor: pointer; font-weight: 650; color: #10624f }
+.quiet { background: #ecf4f0; color: #124e42 }
+.quiet:hover { background: #daeae2 }
+pre, code, dd { overflow-wrap: anywhere; white-space: pre-wrap; user-select: all }
+pre, #error { background: #f3f6f5; padding: 14px; border-radius: 9px }
+#error { color: #8a311d; background: #fff4ec }
+ul { padding: 0; list-style: none }
+ul li, footer { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+ul button, footer button { flex: 0 0 auto; min-height: 44px; width: auto; margin: 4px 0 }
+footer { margin-top: 22px; border-top: 1px solid #dae3de; padding-top: 14px }
+[hidden] { display: none !important }
+@media (max-width: 460px) {
+  body { padding: 0 12px 28px }
+  header { height: 72px }
+  ol li { font-size: .8rem }
+  dl div { display: block }
+}

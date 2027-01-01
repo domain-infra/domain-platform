@@ -1,0 +1,32 @@
+* { box-sizing: border-box }
+#duties { display: grid; gap: 10px; margin-top: 18px }
+#duties button { overflow-wrap: anywhere }
+:root { color: #192c2e; background: #f4f6f3; font: 16px/1.55 system-ui, sans-serif }
+body { margin: auto; padding: 0 20px 52px; max-width: 710px }
+header, .buttons, .mark { display: flex; align-items: center; gap: 12px }
+header { height: 94px; font-size: 18px; letter-spacing: -.03em }
+.crumb { font-size: 15px; color: #536b68; padding-left: 14px; border-left: 1px solid #bdd0c8 }
+.mark { background: #114c45; color: white; border-radius: 10px; padding: 8px }
+svg { width: 23px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+main { background: white; padding: clamp(24px,6vw,46px); border-radius: 22px; border: 1px solid #dae3de; box-shadow: 0 8px 28px #214e3d08 }
+.eyebrow, h2 { color: #326a5a; font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase }
+h1 { font-size: clamp(28px,6vw,38px); line-height: 1.15; letter-spacing: -.045em; margin: 12px 0 }
+p { margin: 10px 0; color: #465e5d }
+h2 { margin: 30px 0 10px }
+dl { margin: 0 }
+dl div { border-top: 1px solid #dde5e0; padding: 10px 0; display: grid; grid-template-columns: 31% 1fr; gap: 10px }
+dt { color: #4c6866; text-transform: none; font-size: 14px }
+dd { white-space: pre-wrap; margin: 0; font: 14px/1.55 ui-monospace,monospace }
+dd, dt, p, small { overflow-wrap: anywhere }
+aside { padding: 16px; margin-top: 18px; background: #fff7e5; border-radius: 10px }
+aside h2 { margin: 0; color: #785415 }
+aside p { color: #503916; white-space: pre-wrap }
+#expiry { font-weight: 600; margin-top: 22px }
+.buttons { margin: 28px 0 18px }
+button { cursor: pointer; flex: 1; font: inherit; font-weight: 650; min-height: 50px; color: white; background: #10624f; border: none; border-radius: 11px; padding: 10px }
+button:hover { background: #094c41 }
+button.secondary { background: #fff; color: #943e38; box-shadow: inset 0 0 0 1px #dabeb9 }
+button.secondary:hover { background: #fff2ef }
+button:disabled { opacity: .6; cursor: wait }
+button:focus-visible { outline: 3px solid #d9a041; outline-offset: 3px }
+small { color: #586c67 }

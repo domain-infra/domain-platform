@@ -1,0 +1,24 @@
+[project]
+name = "domain-approval-portal"
+version = "0.2.2"
+license = "MIT"
+license-files = ["LICENSE", "LICENSE.guard"]
+authors = [{ name = "Nash Spence and contributors" }]
+description = "Private HTTPS enrollment and authenticated decision collection for independent grantors"
+requires-python = ">=3.12"
+dependencies = [
+    "domain-approvals>=0.2,<0.3",
+    "aiohttp>=3.13.3,<4",
+    "fido2>=2.3,<3",
+]
+
+[dependency-groups]
+test = ["pytest>=8.4,<10", "cryptography>=46"]
+
+[build-system]
+requires = ["uv_build==0.13.5"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+addopts = "--strict-config --strict-markers -ra"
+testpaths = ["tests"]

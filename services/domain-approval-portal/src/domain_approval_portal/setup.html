@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up access · Domain</title>
+<link rel="stylesheet" href="/review.css">
+<link rel="stylesheet" href="/setup.css">
+<script defer src="/setup.js"></script>
+</head>
+<body>
+<header><div class="mark" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M14 2 25 7v8q0 6-11 11Q3 21 3 15V7z"/><path d="m9 14 3 3 7-7"/></svg></div>
+<strong>Domain</strong><span class="crumb">Account setup</span></header>
+<main>
+<ol aria-label="Setup progress"><li>Access</li><li>Passkey</li><li>Notifications</li></ol>
+<h1 tabindex="-1" id="heading">Set up your account</h1>
+<p id="status" role="status">Use the identity from your invitation or first administrator designation.</p>
+<section id="start">
+<label for="subject">Domain user ID</label>
+<input id="subject" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="36" placeholder="Your 36-character ID">
+<button id="start-button">Start setup</button>
+<button class="quiet" id="resume">Resume this browser session</button>
+</section>
+<section id="pair" hidden>
+<p>Use your restricted SSH setup connection to send this request to the Domain System. Confirm only a session you opened yourself.</p>
+<pre id="request"></pre>
+<details><summary>Using the setup connection</summary>
+<p>Use your approved host and setup key as <code>domain-contact</code> with the command <code>domain --require-version 1 contact</code>. Paste the request into the open connection. Keep private keys off this page.</p>
+</details>
+<button id="connect">I’ve confirmed this session</button>
+</section>
+<section id="passkey" hidden>
+<button id="continue">Continue with passkey</button>
+</section>
+<section id="ready" hidden>
+<button id="subscribe">Set up ntfy</button>
+<p id="activate" hidden>For first setup, sign in with your ordinary SSH key and run <code>domain account commission</code> to close initial access.</p>
+<details id="manage">
+<summary>Manage passkeys and devices</summary>
+<h2>Passkeys</h2><ul id="keys"></ul>
+<p>Keep a second passkey on another authenticator for backup.</p>
+<button id="add" class="quiet">Add another passkey</button>
+<h2>Verified devices</h2><ul id="devices"></ul>
+</details>
+</section>
+<section id="subscription" hidden>
+<p>In ntfy, add the server and sign in with this device account. Subscribe to the private topic. These details appear once.</p>
+<dl id="settings"></dl>
+<button id="challenge">Send a test notification</button>
+</section>
+<section id="verify" hidden>
+<label for="proof">Device verification code</label>
+<input id="proof" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64">
+<button id="confirm">Verify this device</button>
+</section>
+<p role="alert" id="error" hidden></p>
+<button id="again" class="quiet" hidden>Check setup progress</button>
+<footer><small id="site"></small><button id="end" class="quiet" hidden>End setup</button></footer>
+</main>
+</body>
+</html>

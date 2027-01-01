@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Domain · Approvals</title>
+<link rel="stylesheet" href="/review.css">
+<script defer src="/review.js"></script>
+</head>
+<body>
+<header><div class="mark" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M14 2 25 7v8q0 6-11 11Q3 21 3 15V7z"/><path d="m9 14 3 3 7-7"/></svg></div>
+<strong>Domain</strong><span class="crumb">Approvals</span></header>
+<main>
+<div class="eyebrow" id="eyebrow">Reviewer sign-in</div>
+<h1 id="heading">Review access</h1>
+<p id="status" role="status">Use your passkey to see the next request. You’ll confirm your decision separately.</p>
+<div id="duties"></div>
+<section id="details" hidden>
+<h2>Owner’s request</h2><dl id="metadata"></dl>
+<h2>Requested permissions</h2><dl id="terms"></dl>
+<aside id="comment" hidden><h2>Requester’s note · unverified</h2><p id="description"></p></aside>
+<p id="expiry"></p>
+</section>
+<div class="buttons">
+<button id="open">Continue with passkey</button>
+<button id="deny" class="secondary" hidden>Deny</button>
+<button id="approve" hidden>Approve</button>
+</div>
+<small id="site"></small>
+</main>
+</body>
+</html>

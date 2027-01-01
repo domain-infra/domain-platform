@@ -1,0 +1,23 @@
+[project]
+name = "domain-notification-sender"
+version = "0.1.1"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Nash Spence and contributors" }]
+description = "Forward authenticated local notification requests to an enrolled receiver"
+requires-python = ">=3.12"
+dependencies = [
+    "domain-config>=0.2,<0.3",
+    "domain-notifications>=0.2.6,<0.3",
+]
+
+[dependency-groups]
+test = ["pytest>=8.4,<10"]
+
+[tool.pytest.ini_options]
+addopts = "--strict-config --strict-markers -ra"
+testpaths = ["tests"]
+
+[build-system]
+requires = ["uv_build==0.13.5"]
+build-backend = "uv_build"

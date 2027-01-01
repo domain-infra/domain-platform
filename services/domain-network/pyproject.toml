@@ -1,0 +1,20 @@
+[project]
+name = "domain-network"
+version = "0.2.1"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Nash Spence and contributors" }]
+description = "Network and DNS request validation and optional delegated HTTPS publication"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+ingress = [
+    "domain-approvals>=0.2,<0.3",
+    "domain-delegation[grantor]>=0.5,<0.6",
+    "domain-records>=0.1.3,<0.2",
+]
+
+[build-system]
+requires = ["uv_build==0.13.5"]
+build-backend = "uv_build"

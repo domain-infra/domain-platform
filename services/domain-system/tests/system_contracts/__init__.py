@@ -1,0 +1,1 @@
+"""Synthetic Domain System contracts."""
