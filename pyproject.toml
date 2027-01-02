@@ -34,7 +34,7 @@ domain-approvals = { path = ".local/tooling/domain_approvals-0.2.3-py3-none-any.
 domain-archive = { path = ".local/tooling/domain_archive-0.1.4-py3-none-any.whl" }
 domain-cli = { path = ".local/tooling/domain_cli-0.1.11-py3-none-any.whl" }
 domain-config = { path = ".local/tooling/domain_config-0.2.4-py3-none-any.whl" }
-domain-delegation = { path = ".local/tooling/domain_delegation-0.5.6-py3-none-any.whl" }
+domain-delegation = { path = ".local/tooling/domain_delegation-0.5.7-py3-none-any.whl" }
 domain-development-workspaces = { path = "services/domain-development-workspaces", editable = true }
 domain-health = { path = ".local/tooling/domain_health-0.2.2-py3-none-any.whl" }
 domain-network = { path = "services/domain-network", editable = true }

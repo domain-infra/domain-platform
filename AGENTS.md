@@ -12,8 +12,8 @@ configuration, private addresses, credentials, logs and personal data.
 
 ## Shared packages
 
-Before setup, check out [domain-tooling](https://github.com/domain-infra/domain-tooling/tree/6c1caa246f8d5dc35d0420256376d2381cbba42a)
-at commit `6c1caa246f8d5dc35d0420256376d2381cbba42a`. Verify the revision with
+Before setup, check out [domain-tooling](https://github.com/domain-infra/domain-tooling/tree/c431bd72d09acdd2abade935f327930c7e3098c5)
+at commit `c431bd72d09acdd2abade935f327930c7e3098c5`. Verify the revision with
 `git rev-parse HEAD`. Build all shared wheels with
 `mise x -- uv build --wheel --all-packages --out-dir dist` in its checkout.
 Copy the wheels referenced by this project's `uv.lock` into `.local/tooling/`.

@@ -35,7 +35,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: domain-infra/domain-tooling
-          ref: 6c1caa246f8d5dc35d0420256376d2381cbba42a
+          ref: c431bd72d09acdd2abade935f327930c7e3098c5
           persist-credentials: false
           path: tooling
       - name: Install pinned toolchain

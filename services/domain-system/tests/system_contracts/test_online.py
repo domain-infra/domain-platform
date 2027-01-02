@@ -568,3 +568,93 @@ def test_recovery_retries_interrupted_publication_without_bootstrap_changes(owne
     assert state.threads[pending.scope.subject].login == fresh.keys.login
     assert result.user not in state.admitted.active_users()
     assert set(state.wakes) == {pending.user.identity}
+
+
+@pytest.mark.parametrize(
+    ("action", "outcome"),
+    [
+        ("rotate", "restored"),
+        ("rotate", "unchanged"),
+        ("suspend", "unchanged"),
+        ("repair", "unchanged"),
+        ("rotate", "lost-peer"),
+        ("rotate", "still-pending"),
+        ("rotate", "missing-login"),
+    ],
+)
+def test_retry_overlapping_account_worker(
+    owner: online.Owner, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, action: str, outcome: str
+):
+    from threading import Lock
+
+    from domain_system import thread_changes
+
+    original = Creation(uuid4(), uuid4(), AccountKeys(key(), key()))
+    item = reserve(owner, original)
+    verify(owner.registry.book, item.scope)
+    agent = item.scope.agent
+    assert agent
+    pub = owner.seed.publishers[0]
+    role = replace(
+        owner.policy(agent.app, pub.generation), manage_lifecycle=True, rotate_keys=True
+    )
+    current = replace(
+        owner, policy=hosting.Policy({agent.app: (pub.generation, role)}, owner.policy.digest)
+    )
+    accounts = ThreadAccounts(owner.registry, lambda _: role, current.reserved_keys)
+
+    def start(request: thread_changes.Request) -> account_changes.Change:
+        plan = thread_changes.prepare(accounts, request)
+        job = thread_changes.commit(
+            accounts, request, current.publication().admitted, checked=plan
+        )
+        assert job
+        return job
+
+    request = thread_changes.Request(
+        uuid4(), original.request, pub.generation, original.thread, agent.binding, None, "suspend"
+    )
+    if action == "repair":
+        account_changes.finish(owner.registry, start(request))
+        request = replace(request, request=uuid4(), previous=request.request)
+    if action != "suspend":
+        request = replace(request, keys=AccountKeys(key(), key()), action=action)
+    job = start(request)
+    admitted = current.publication().admitted
+    without_user = admitted.restrict(
+        {u.identity for u in admitted.active_users() if u != item.user}
+    )
+    before = admitted if outcome == "unchanged" else without_user
+    after = admitted
+    if outcome == "lost-peer":
+        after = admitted.restrict({item.user.identity})
+    if outcome == "missing-login":
+        after = without_user
+
+    def worker(*_: object) -> online.Owner:
+        if outcome != "still-pending":
+            account_changes.finish(owner.registry, job)
+        return current
+
+    monkeypatch.setattr(contact_ssh, "LOCKS", tmp_path)
+    monkeypatch.setattr(enrollment, "AUTHORIZED", tmp_path)
+    with (
+        patch.object(thread_service, "locked", return_value=Lock()),
+        patch.object(admission, "effective", side_effect=[before, after]),
+        patch.object(admission, "pending", return_value=tmp_path / "pending"),
+        patch.object(online, "running", side_effect=worker),
+        patch.object(account_service, "schedule") as queued,
+    ):
+        if outcome in {"restored", "unchanged"}:
+            assert thread_service.manage(current, accounts, request) == {
+                "version": 1,
+                "request": str(request.request),
+                "status": "applied",
+            }
+        else:
+            with pytest.raises(Refused):
+                thread_service.manage(current, accounts, request)
+        queued.assert_not_called()
+    checked = thread_changes.prepare(accounts, request)
+    assert checked.revision == job.revision
+    assert checked.pending == (job if outcome == "still-pending" else None)

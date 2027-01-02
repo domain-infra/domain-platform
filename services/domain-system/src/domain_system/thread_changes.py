@@ -68,18 +68,25 @@ class Plan:
     def retry(self) -> bool:
         return self.revision is not None
 
+    def recheck_admission(self, before: Directory, current: Directory) -> "Plan":
+        if current == before:
+            return self
+        # Only the rotating account may regain admission between checks.
+        # Require the transaction to confirm completion of this exact job.
+        require(self.order.action == "rotate" and self.retry and self.pending is not None)
+        require(self.user in current.active_users() and self.user not in before.active_users())
+        peers = {u.identity for u in current.active_users() if u != self.user}
+        require(current.restrict(peers) == before)
+        return replace(self, pending=None)
+
     def matches(self, checked: "Plan | None") -> bool:
         if self == checked:
             return True
-        # A worker may finish this exact retirement while the caller drops the lock.
-        # Reauthorization must still give the same order, revision and directory.
-        return (
-            self.order.action == "retire"
-            and checked is not None
-            and self.pending is None
-            and checked.pending is not None
-            and self == replace(checked, pending=None)
-        )
+        # A worker may finish this same revision while the caller drops the lock.
+        if self.revision is None or self.pending is not None:
+            return False
+        job = Change(self.revision, self.user, self.user, self.order.action)
+        return checked == replace(self, pending=job)
 
 
 def authorize(db: sqlite3.Connection, now: int, accounts: ThreadAccounts, order: Request) -> Plan:

@@ -131,8 +131,9 @@ def manage(
         require(not contact_ssh.hold(plan.scope.subject).exists())
         current = online.running(CONFIG, HOMES)
         require(current.policy == owner.policy and current.reserved_keys == owner.reserved_keys)
-        require(admission.effective(current.publication().admitted) == active)
-        job = thread_changes.commit(accounts, order, active, checked=plan)
+        effective = admission.effective(current.publication().admitted)
+        checked = plan.recheck_admission(active, effective)
+        job = thread_changes.commit(accounts, order, effective, checked=checked)
         if job is not None:
             # Close admission immediately. Only the account worker can terminate sessions
             # and change Linux accounts. The sweep retries an interrupted publication.
